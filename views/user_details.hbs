@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details Form - Smart Scheme</title>
+    <link rel="stylesheet" href="/stylesheets/usr.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2 for enhanced dropdowns
+            $('select').select2();
+
+            // Populate domicile states
+            const states = ['Kerala', 'Tamil Nadu', 'Karnataka', 'Andhra Pradesh', 'Other'];
+            const stateSelect = $('#domicile_state');
+            states.forEach(state => {
+                stateSelect.append(new Option(state, state));
+            });
+            
+            // Set selected value for domicile state if it exists
+            if ("{{user.domicile_state}}" !== "") {
+                stateSelect.val("{{user.domicile_state}}").trigger('change');
+            }
+
+            // Set initial student details visibility
+            toggleStudentDetails();
+        });
+
+        function toggleStudentDetails() {
+            const isStudent = document.getElementById('is_student').value;
+            document.getElementById('student_details').style.display = 
+                (isStudent === 'Yes') ? 'block' : 'none';
+        }
+
+        function isSelected(value, userValue) {
+            return value === userValue ? 'selected' : '';
+        }
+
+        function validateForm() {
+            const requiredFields = [
+                'first_name', 'last_name', 'gender', 'date_of_birth', 
+                'category', 'caste', 'domicile_state', 'religion',
+                'address', 'phone_number', 'is_student', 'annual_income',
+                'previous_scholarship'
+            ];
+            
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const element = document.querySelector(`[name="${field}"]`);
+                if (!element.value.trim()) {
+                    alert(`Please fill in the ${field.replace('_', ' ')} field`);
+                    element.focus();
+                    isValid = false;
+                    return false;
+                }
+            });
+            
+            // Additional validation for student fields
+            if (document.getElementById('is_student').value === 'Yes') {
+                const studentFields = ['course_type', 'admission_type'];
+                studentFields.forEach(field => {
+                    const element = document.querySelector(`[name="${field}"]`);
+                    if (!element.value) {
+                        alert(`Please fill in the ${field.replace('_', ' ')} field`);
+                        element.focus();
+                        isValid = false;
+                        return false;
+                    }
+                });
+                
+                // Academic Year is required unless "Not Required" is selected
+                const academicYear = document.querySelector('[name="academic_year"]');
+                if (academicYear.value && academicYear.value !== "not_required") {
+                    // Academic Year is valid
+                } else if (academicYear.value === "") {
+                    alert("Please select an Academic Year or 'Not Required'");
+                    academicYear.focus();
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="/images/logo.png" alt="SMART SCHEME Logo" class="logo">
+        </h1>
+        <nav>
+            <a href="/profile">
+                <button>Back to Profile</button>
+            </a>
+            <a href="/logout">
+                <button>Sign Out</button>
+            </a>
+        </nav>
+    </header>
+    <main>
+        <form action="/submit-user-details" method="post" onsubmit="return validateForm()">
+            <!-- Personal Details Section -->
+            <fieldset>
+                <legend>Personal Details</legend>
+                <div class="row">
+                    <div class="column">
+                        <label>First Name *</label>
+                        <input type="text" name="first_name" value="{{user.first_name}}" required>
+                    </div>
+                    <div class="column">
+                        <label>Last Name *</label>
+                        <input type="text" name="last_name" value="{{user.last_name}}" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Gender *</label>
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male" {{#if user.isMale}}selected{{/if}}>Male</option>
+                            <option value="Female" {{#if user.isFemale}}selected{{/if}}>Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="column">
+                        <label>Date of Birth *</label>
+                        <input type="date" name="date_of_birth" value="{{user.date_of_birth}}" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Category *</label>
+                        <select name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="General" {{#if user.isGeneral}}selected{{/if}}>General</option>
+                            <option value="SC" {{#if user.isSC}}selected{{/if}}>SC</option>
+                            <option value="ST" {{#if user.isST}}selected{{/if}}>ST</option>
+                            <option value="OBC" {{#if user.isOBC}}selected{{/if}}>OBC</option>
+                            <option value="Minority" {{#if user.isMinority}}selected{{/if}}>Minority</option>
+                            <option value="OEC">OEC</option>
+                            <option value="BPL">BPL</option>
+                        </select>
+                    </div>
+                    <div class="column">
+                        <label>Caste *</label>
+                        <select name="caste" required>
+                            <option value="">Select Caste</option>
+                            <option value="Roman Catholic" {{#if user.isRomanCatholic}}selected{{/if}}>Roman Catholic</option>
+                            <option value="Latin Catholic" {{#if user.isLatinCatholic}}selected{{/if}}>Latin Catholic</option>
+                            <option value="Nair">Nair</option>
+                            <option value="Ezhava" {{#if user.isEzhava}}selected{{/if}}>Ezhava</option>
+                            <option value="Muslim">Muslim</option>
+                            <option value="Brahmin" {{#if user.isBrahmins}}selected{{/if}}>Brahmin</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Domicile State *</label>
+                        <select id="domicile_state" name="domicile_state" required>
+                            <option value="">Select State</option>
+                            <!-- Populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="column">
+                        <label>Religion *</label>
+                        <select name="religion" required>
+                            <option value="">Select Religion</option>
+                            <option value="Hindu" {{#if user.isHindu}}selected{{/if}}>Hindu</option>
+                            <option value="Muslim" {{#if user.isMuslim}}selected{{/if}}>Muslim</option>
+                            <option value="Christian" {{#if user.isChristian}}selected{{/if}}>Christian</option>
+                            <option value="Sikh" {{#if user.isSikh}}selected{{/if}}>Sikh</option>
+                            <option value="Buddhist" {{#if user.isBuddhist}}selected{{/if}}>Buddhist</option>
+                            <option value="Jain" {{#if user.isJain}}selected{{/if}}>Jain</option>
+                            <option value="Other" {{#if user.isOtherReligion}}selected{{/if}}>Other</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Contact Details Section -->
+            <fieldset>
+                <legend>Contact Details</legend>
+                <div class="row">
+                    <div class="column">
+                        <label>Address *</label>
+                        <textarea name="address" required>{{user.address}}</textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Email *</label>
+                        <input type="email" name="email" value="{{user.email}}" readonly>
+                    </div>
+                    <div class="column">
+                        <label>Phone Number *</label>
+                        <input type="text" name="phone_number" value="{{user.phone_number}}" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Education Status -->
+            <fieldset>
+                <legend>Education Status</legend>
+                <div class="row">
+                    <div class="column">
+                        <label>Are you a student? *</label>
+                        <select name="is_student" id="is_student" onchange="toggleStudentDetails()" required>
+                            <option value="">Select Option</option>
+                            <option value="Yes" {{#if user.isStudentYes}}selected{{/if}}>Yes</option>
+                            <option value="No" {{#if user.isStudentNo}}selected{{/if}}>No</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Education Details (Hidden initially) -->
+            <fieldset id="student_details" style="display: {{#if user.isStudentYes}}block{{else}}none{{/if}};">
+                <legend>Education Details</legend>
+                <div class="row">
+                    <div class="column">
+                        <label>Course Type *</label>
+                        <select name="course_type" required>
+                            <option value="">Select Course Type</option>
+                            {{#each courseTypes}}
+                                <option value="{{this}}" {{#if (lookup ../user.courseTypeFlags this)}}selected{{/if}}>{{this}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Admission Type *</label>
+                        <select name="admission_type" required>
+                            <option value="">Select Admission Type</option>
+                            <option value="merit" {{#if user.isMerit}}selected{{/if}}>Merit</option>
+                            <option value="reservation" {{#if user.isReservation}}selected{{/if}}>Reservation</option>
+                            <option value="management" {{#if user.isManagement}}selected{{/if}}>Management</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Academic Year</label>
+                        <select name="academic_year">
+                            <option value="">Select Academic Year</option>
+                            <option value="not_required" {{#if user.academic_year_not_required}}selected{{/if}}>Not Required</option>
+                            <option value="1" {{#if user.academic_year_1}}selected{{/if}}>1st Year</option>
+                            <option value="2" {{#if user.academic_year_2}}selected{{/if}}>2nd Year</option>
+                            <option value="3" {{#if user.academic_year_3}}selected{{/if}}>3rd Year</option>
+                            <option value="4" {{#if user.academic_year_4}}selected{{/if}}>4th Year</option>
+                        </select>
+                    </div>
+                    <div class="column">
+                        <label>Percentage / Marks</label>
+                        <input type="number" name="percentage_or_marks" value="{{user.percentage_or_marks}}" step="0.01">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Attendance Percentage</label>
+                        <input type="number" name="attendance_percentage" value="{{user.attendance_percentage}}" step="0.01">
+                    </div>
+                    <div class="column">
+                        <label>Qualification Exam Score</label>
+                        <input type="number" name="qualification_exam_score" value="{{user.qualification_exam_score}}" step="0.01">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Institute Type</label>
+                        <select name="institute_type">
+                            <option value="">Select Institute Type</option>
+                            <option value="gov" {{#if user.isGovInstitute}}selected{{/if}}>Government</option>
+                            <option value="gov_aided" {{#if user.isGovAidedInstitute}}selected{{/if}}>Government Aided</option>
+                            <option value="self_finance" {{#if user.isSelfFinanceInstitute}}selected{{/if}}>Self Finance</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Family & Financial Details -->
+            <fieldset>
+                <legend>Family & Financial Details</legend>
+                <div class="row">
+                    <div class="column">
+                        <label>Annual Income *</label>
+                        <input type="number" name="annual_income" value="{{user.annual_income}}" step="10000" required>
+                    </div>
+                    <div class="column">
+                        <label>Previously Received Scholarship? *</label>
+                        <select name="previous_scholarship" required>
+                            <option value="">Select Option</option>
+                            <option value="1" {{#if user.previousScholarshipYes}}selected{{/if}}>Yes</option>
+                            <option value="0" {{#if user.previousScholarshipNo}}selected{{/if}}>No</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Family Details (If Female & Single Girl Child)</label>
+                        <select name="single_girl_child">
+                            <option value="">Select Option</option>
+                            <option value="1" {{#if user.singleGirlChildYes}}selected{{/if}}>Yes</option>
+                            <option value="0" {{#if user.singleGirlChildNo}}selected{{/if}}>No</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Submit Button -->
+            <div class="row">
+                <div class="column">
+                    <button type="submit">Update Profile</button>
+                </div>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

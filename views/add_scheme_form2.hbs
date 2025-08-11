@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Scholarship - Smart Scheme</title>
+    <style>
+        :root {
+            --primary: #1e7e9e;
+            --primary-dark: #1e7e9e;
+            --light-bg: #f5f7fa;
+            --text: #333;
+            --border: #ddd;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light-bg);
+            color: var(--text);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        header nav button {
+            background: #0499a1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        header nav button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Main Form */
+        main {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        fieldset {
+            border: none;
+            padding: 0;
+        }
+
+        legend {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .row {
+            margin-bottom: 20px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        button[type="submit"] {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span>SMART</span> SCHEME</h1>
+        <nav>
+            <a href="/admin-panel">
+                <button>Back to Admin Panel</button>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <form id="add-scheme-form2" action="/add-scheme-form2" method="post">
+            <fieldset>
+                <legend>Add Scholarship (Step 2 of 2)</legend>
+                <div class="row">
+                    <div class="column">
+                        <label>Details *</label>
+                        <textarea name="details" required></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Benefits *</label>
+                        <textarea name="benefits" required></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Eligibility *</label>
+                        <textarea name="eligibility" required></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Application Process *</label>
+                        <textarea name="applicationProcess" required></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Documents Required *</label>
+                        <textarea name="documentsRequired" required></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <label>Type "CONFIRM" to add scholarship *</label>
+                        <input type="text" name="confirmation" required>
+                    </div>
+                </div>
+                <button type="submit">Add Scholarship</button>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>

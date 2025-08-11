@@ -1,0 +1,244 @@
+/* General Styles */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #e8f7fa, #d8effc);
+    color: #2C3E50;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: linear-gradient(to right, #2595bd, #3e659b);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    display: flex;
+    align-items: center;
+}
+
+header h1 img.logo {
+    height: 90px;
+    width: auto;
+    margin-right: 10px;
+}
+
+header nav a {
+    text-decoration: none;
+}
+
+header nav button {
+    background: #2596be;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 8px 26px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-bottom: 10px; 
+}
+
+header nav button:hover {
+    background: #3db17d;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    flex: 1;
+    min-height: calc(100vh - 120px); /* Subtract header height */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(to right, #599ecf, #2596be);
+    color: white;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100%;
+    min-height: calc(100vh - 120px); /* Match container height */
+    overflow-y: auto;
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.user-profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.user-profile p {
+    font-size: 22px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.user-profile span {
+    font-size: 12px;
+    color: #bbb;
+}
+
+.sidebar-nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar-nav ul li {
+    padding: 10px 0;
+}
+
+.sidebar-nav ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.sidebar-nav ul li a:hover, 
+.sidebar-nav ul li a.active {
+    background: #3db17d;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background: white;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    min-height: calc(100vh - 140px); /* Match container height */
+}
+
+/* Scholarships Section */
+.scholarship-box {
+    background: linear-gradient(to right, #f8f9fa, #e3f2fd);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.side1 {
+    background: linear-gradient(to right, #81c0dd, #5aa2d5);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease; 
+}
+
+.scholarship-box:hover {
+    transform: translateY(-3px);
+}
+
+.scholarship-box h3 a {
+    text-decoration: none;
+    color: #2596be;
+}
+
+.scholarship-box h3 a:hover {
+    color: #3db17d;
+}
+
+/* Tab styling */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Status indicators */
+.status-pending {
+    color: #FFA500;
+    font-weight: bold;
+    background-color: #FFF3E0;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.status-certified {
+    color: #4CAF50;
+    font-weight: bold;
+    background-color: #E8F5E9;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.status-rejected {
+    color: #F44336;
+    font-weight: bold;
+    background-color: #FFEBEE;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* Download button */
+.download-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.download-btn:hover {
+    background-color: #0b7dda;
+}
+
+/* Rejection reason */
+.rejection-reason {
+    color: #F44336;
+    font-size: 0.9em;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* Buttons */
+button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #3db17d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #3db17d;
+}

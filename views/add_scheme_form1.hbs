@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Scholarship - Smart Scheme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2596be;
+            --primary-green: #3db17d;
+            --danger-red: #f44336;
+            --warning-orange: #ff9800;
+            --text-dark: #2C3E50;
+            --text-light: #f8f9fa;
+            --sidebar-width: 250px;
+            --sidebar-collapsed-width: 70px;
+            --header-height: 70px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f5f7fa;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header nav button {
+            background: #1e7e9e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        header nav button:hover {
+            background: #155e7a;
+        }
+
+        /* Main Content */
+        main {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        legend {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            padding: 0;
+            width: 100%;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .not-required {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 150, 190, 0.2);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-blue);
+        }
+
+        input[readonly] {
+            background: #f0f0f0;
+            cursor: not-allowed;
+        }
+
+        input:disabled {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        button[type="submit"] {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            background: #1e7e9e;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                flex-direction: column;
+            }
+            .column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-graduation-cap"></i> SMART SCHEME</h1>
+        <nav>
+            <a href="/admin-panel">
+                <button><i class="fas fa-arrow-left"></i> Back to Admin Panel</button>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <form id="add-scheme-form1" action="/add-scheme-form1" method="post">
+            <fieldset>
+                <legend>Add Scholarship (Step 1 of 2)</legend>
+                <div class="row">
+                    <div class="column">
+                        <label for="name">Scholarship Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="column">
+                        <label for="scholarshipID">Scholarship ID *</label>
+                        <input type="text" id="scholarshipID" name="scholarshipID" value="{{scholarshipID}}" readonly>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="column">
+                        <label>Course Type *</label>
+                        <div class="checkbox-group">
+                            {{#each courseTypes}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="course_type_{{@index}}" name="course_type" value="{{this}}">
+                                <label for="course_type_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="column">
+                        <label>Category *</label>
+                        <div class="checkbox-group">
+                            {{#each categories}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="category_{{@index}}" name="category" value="{{this}}">
+                                <label for="category_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="column">
+                        <label>Domicile *</label>
+                        <div class="checkbox-group">
+                            {{#each domiciles}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="domicile_{{@index}}" name="domicile" value="{{this}}">
+                                <label for="domicile_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="column">
+                        <label>Admission Type</label>
+                        <div class="checkbox-group">
+                            {{#each admissionTypes}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="admission_type_{{@index}}" name="admission_type" value="{{this}}">
+                                <label for="admission_type_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="column">
+                        <label for="income_limit">Income Limit</label>
+                        <input type="number" id="income_limit" name="income_limit">
+                        <div class="not-required">
+                            <input type="checkbox" id="income_limit_not_required" name="income_limit_not_required">
+                            <label for="income_limit_not_required">Not Required</label>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <label>Academic Year</label>
+                        <div class="checkbox-group">
+                            {{#each academicYears}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="academic_year_{{@index}}" name="academic_year" value="{{this}}">
+                                <label for="academic_year_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="column">
+                        <label>Gender *</label>
+                        <div class="checkbox-group">
+                            {{#each genders}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="gender_{{@index}}" name="gender" value="{{this}}">
+                                <label for="gender_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="column">
+                        <label>Institute Type *</label>
+                        <div class="checkbox-group">
+                            {{#each instituteTypes}}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="institute_type_{{@index}}" name="institute_type" value="{{this}}">
+                                <label for="institute_type_{{@index}}">{{this}}</label>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="column">
+                        <label for="qualification_exam_score">Qualification Exam Score</label>
+                        <input type="number" id="qualification_exam_score" name="qualification_exam_score">
+                        <div class="not-required">
+                            <input type="checkbox" id="qualification_exam_score_not_required" name="qualification_exam_score_not_required">
+                            <label for="qualification_exam_score_not_required">Not Required</label>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <label for="deadline">Deadline</label>
+                        <input type="date" id="deadline" name="deadline">
+                        <div class="not-required">
+                            <input type="checkbox" id="deadline_not_required" name="deadline_not_required">
+                            <label for="deadline_not_required">Not Required</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">Next</button>
+            </fieldset>
+        </form>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to handle "Not Required" checkboxes
+            function setupNotRequiredCheckbox(checkboxId, targetName, isCheckboxGroup = false) {
+                const checkbox = document.getElementById(checkboxId);
+                if (!checkbox) return;
+
+                checkbox.addEventListener('change', function() {
+                    if (isCheckboxGroup) {
+                        const checkboxes = document.querySelectorAll(`input[name="${targetName}"]`);
+                        checkboxes.forEach(cb => {
+                            cb.disabled = this.checked;
+                            if (this.checked) cb.checked = false;
+                        });
+                    } else {
+                        const input = document.querySelector(`input[name="${targetName}"]`);
+                        if (input) {
+                            input.disabled = this.checked;
+                            if (this.checked) input.value = '';
+                        }
+                    }
+                });
+            }
+
+            // Set up all "Not Required" checkboxes
+            setupNotRequiredCheckbox('income_limit_not_required', 'income_limit');
+            setupNotRequiredCheckbox('admission_type_not_required', 'admission_type', true);
+            setupNotRequiredCheckbox('academic_year_not_required', 'academic_year', true);
+            setupNotRequiredCheckbox('qualification_exam_score_not_required', 'qualification_exam_score');
+            setupNotRequiredCheckbox('deadline_not_required', 'deadline');
+        });
+        </script>
+</body>
+</html>

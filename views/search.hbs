@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e8f7fa, #d8effc);
+            color: #2C3E50;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: linear-gradient(to right, #2595bd, #3e659b);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #2596be;
+            border-radius: 10px;
+            padding: 8px 26px;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        header a:hover {
+            background: #3db17d;
+        }
+
+        main {
+            width: 100%;
+            margin: 0;
+            display: flex;
+            gap: 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+            color: #2596be;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3db17d;
+            padding-bottom: 10px;
+        }
+
+        .filter-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .filter-list li {
+            margin-bottom: 15px;
+        }
+
+        .filter-list label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2C3E50;
+        }
+
+        .filter-list select,
+        .filter-list input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #B0BEC5;
+            border-radius: 4px;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-list select:focus,
+        .filter-list input:focus {
+            border-color: #3db17d;
+            outline: none;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: #3db17d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin: 10px 0;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #3db17d, #2596be);
+        }
+
+        .reset-filters {
+            background: #2596be;
+        }
+
+        .reset-filters:hover {
+            background: #3db17d;
+        }
+
+        .content {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #B0BEC5;
+            border-radius: 4px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #3db17d;
+            outline: none;
+        }
+
+        .results h2 {
+            margin-top: 0;
+            color: #2596be;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3db17d;
+            padding-bottom: 10px;
+        }
+
+        .results .count {
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .scholarship-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .scholarship-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .scholarship-item strong {
+            color: #2596be;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .scholarship-item p {
+            margin: 5px 0;
+            color: #2C3E50;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-top: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .status.open {
+            background-color: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .status.closed {
+            background-color: #FFEBEE;
+            color: #F44336;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Smart Scheme</h1>
+        <a href="/">Home</a>
+    </header>
+    
+    <main>
+        <div class="sidebar">
+            <h3>Filter By</h3>
+            <button class="reset-filters" onclick="resetFilters()">Reset Filters</button>
+            <form id="searchForm">
+                <ul class="filter-list">
+                    <li>
+                        <label>Category</label>
+                        <select id="category" name="category">
+                            <option value="">Any</option>
+                            <option value="General">General</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                            <option value="OBC">OBC</option>
+                            <option value="Minority">Minority</option>
+                        </select>
+                    </li>
+                    <li>
+                        <label>Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Any</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </li>
+                    <li>
+                        <label>Income (Max Limit)</label>
+                        <input type="number" id="income_limit" name="income_limit" placeholder="Enter income">
+                    </li>
+                    <li>
+                        <label>Domicile</label>
+                        <select id="domicile" name="domicile">
+                            <option value="">Any</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="India">India</option>
+                        </select>
+                    </li>
+                    <li>
+                        <label>Min Qualification Score</label>
+                        <input type="number" id="qualification_exam_score" name="qualification_exam_score" placeholder="Enter % score">
+                    </li>
+                    <li>
+                        <label>Course Type</label>
+                        <select id="course_type" name="course_type">
+                            <option value="">Any</option>
+                            <option value="High School">High School</option>
+                            <option value="Higher Secondary">Higher Secondary</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Professional">Professional</option>
+                            <option value="UG">UG</option>
+                            <option value="PG">PG</option>
+                        </select>
+                    </li>
+                </ul>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        
+        <div class="content">
+            <div class="results">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search scholarships by name...">
+                </div>
+                <h2>Matching Scholarships</h2>
+                <div class="count" id="scholarshipCount">Total Scholarships: <span id="countValue">0</span></div>
+                <div id="scholarshipList">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        async function fetchAllScholarships() {
+            const response = await fetch('/all-scholarships');
+            const scholarships = await response.json();
+            displayScholarships(scholarships);
+        }
+
+        function displayScholarships(scholarships) {
+            const resultList = document.getElementById("scholarshipList");
+            const countValue = document.getElementById("countValue");
+            resultList.innerHTML = "";
+
+            if (scholarships.length > 0) {
+                scholarships.forEach(scholarship => {
+                    const div = document.createElement("div");
+                    div.className = "scholarship-item";
+                    div.setAttribute("onclick", `window.location.href='/scholarship/details/${scholarship.scholarshipID}'`);
+
+                    let statusText = "";
+                    let statusClass = "";
+                    if (!scholarship.deadline) {
+                        statusText = "Open (Can be applied any time)";
+                        statusClass = "open";
+                    } else {
+                        const deadlineDate = new Date(scholarship.deadline);
+                        const today = new Date();
+                        if (deadlineDate >= today) {
+                            statusText = "Open";
+                            statusClass = "open";
+                        } else {
+                            const opensOnDate = new Date(deadlineDate);
+                            opensOnDate.setMonth(opensOnDate.getMonth() + 10);
+                            statusText = `Closed (Opens on: ${opensOnDate.toLocaleDateString('en-IN')})`;
+                            statusClass = "closed";
+                        }
+                    }
+
+                    div.innerHTML = `
+                        <strong>${scholarship.name}</strong>
+                        <p><strong>Income Limit:</strong> ${scholarship.income_limit ? `₹${scholarship.income_limit}` : 'Not specified'}</p>
+                        <p><strong>Category:</strong> ${scholarship.category}</p>
+                        <p><strong>Course Type:</strong> ${scholarship.course_type}</p>
+                        <div class="status ${statusClass}">${statusText}</div>
+                    `;
+                    resultList.appendChild(div);
+                });
+            } else {
+                resultList.innerHTML = "<p>No matching scholarships found.</p>";
+            }
+
+            countValue.textContent = scholarships.length;
+        }
+
+        document.getElementById("searchForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            let queryParams = new URLSearchParams();
+            formData.forEach((value, key) => {
+                if (value.trim() !== "") {
+                    queryParams.append(key, value);
+                }
+            });
+            const response = await fetch(`/search-scholarships?${queryParams.toString()}`);
+            const scholarships = await response.json();
+            displayScholarships(scholarships);
+        });
+
+        document.getElementById("searchInput").addEventListener("input", async function (event) {
+            const searchTerm = event.target.value.trim();
+            const response = await fetch(`/search-scholarships?search=${searchTerm}`);
+            const scholarships = await response.json();
+            displayScholarships(scholarships);
+        });
+
+        function resetFilters() {
+            document.getElementById("searchForm").reset();
+            fetchAllScholarships();
+        }
+
+        fetchAllScholarships();
+    </script>
+</body>
+</html>
